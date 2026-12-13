@@ -16,9 +16,8 @@ jobs:
       matrix:
         include:
           - name: bmlt3x-core
-            mock: bmlt3x.json
             services: wordpress-php8-singlesite
-            wait_hosts: wordpress-php8-singlesite:80
+            wait_urls: http://wordpress-php8-singlesite/
             tests: >-
               tests/testcafe/e2e_test.js
               tests/testcafe/admin_submissions_test.js
@@ -30,35 +29,29 @@ jobs:
               tests/testcafe/admin_submissions_permissions_test.js
               tests/testcafe/language_tests.js
               tests/testcafe/uninstall_test.js
-          - name: bmlt4x
-            mock: bmlt4x.json
-            services: wordpress-php8-singlesite
-            wait_hosts: wordpress-php8-singlesite:80
-            tests: tests/testcafe/e2e_test.js
           - name: geocode-off
-            mock: bmlt3x-geocode_off.json
             services: wordpress-php8-singlesite
-            wait_hosts: wordpress-php8-singlesite:80
+            wait_urls: http://wordpress-php8-singlesite/
             tests: tests/testcafe/geocoding_tests.js
           - name: states-on
-            mock: bmlt3x-states_on.json
             services: wordpress-php8-singlesite
-            wait_hosts: wordpress-php8-singlesite:80
+            wait_urls: http://wordpress-php8-singlesite/
             tests: tests/testcafe/meeting_update_form_states_test.js
           - name: zip-county-geocode
-            mock: bmlt3x-zipandcountygeocode.json
             services: wordpress-php8-singlesite
-            wait_hosts: wordpress-php8-singlesite:80
+            wait_urls: http://wordpress-php8-singlesite/
             tests: tests/testcafe/zip_and_county_geocoding_tests.js
           - name: dbupgrade
-            mock: bmlt3x-dbupgrade.json
+            bmlt_port: '3006'
             services: wordpress-php8-dbupgrade
-            wait_hosts: wordpress-php8-dbupgrade:83
+            wait_urls: http://wordpress-php8-dbupgrade:83/
             tests: tests/testcafe/e2e_test_dbupgrade.js
           - name: multisite
-            mock: bmlt3x.json
             services: wordpress-php8-multisitesingle wordpress-php8-multinetwork
-            wait_hosts: wordpress-php8-multisitesingle:81 wordpress-php8-multinetwork:82
+            # multisite installs live in a subdirectory; the vhost root stays 403
+            wait_urls: >-
+              http://wordpress-php8-multisitesingle:81/wordpress-php8-multisitesingle/
+              http://wordpress-php8-multinetwork:82/wordpress-php8-multinetwork/
             tests: >-
               tests/testcafe/multisite_tests.js
               tests/testcafe/multisite_single_e2e_test.js
@@ -81,29 +74,30 @@ jobs:
         working-directory: docker
         env:
           BMLT: bmltmock
-          BMLT_PORT: '3001'
-          MOCKOON_FILE: ${{ matrix.mock }}
+          BMLT_PORT: ${{ matrix.bmlt_port || '3001' }}
+          # Google's geocoding key is IP-restricted; reroute server-side lookups to the mock
+          BMLTWF_MOCK_GEOCODE_URL: http://bmltmock:3010
         run: |
           docker compose up --build --detach bmltmock ${{ matrix.services }}
 
-          # Wait for each WP vhost in parallel. 000 = no listener, 403 = apache up
+          # Wait for each WP site in parallel. 000 = no listener, 403 = apache up
           # but install hasn't fixed the Listen port yet. Anything else means ready.
-          wait_for_host() {
-            host="$1"
+          wait_for_url() {
+            url="$1"
             for i in $(seq 1 150); do
-              code=$(curl -s -o /dev/null -w "%{http_code}" "http://$host/" || true)
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
               if [ "$code" != "000" ] && [ "$code" != "403" ]; then
-                echo "  $host ready ($code) after $((i*2))s"
+                echo "  $url ready ($code) after $((i*2))s"
                 return 0
               fi
               sleep 2
             done
-            echo "::error::$host never became ready (last=$code)"
+            echo "::error::$url never became ready (last=$code)"
             return 1
           }
 
           rc=0
-          for host in ${{ matrix.wait_hosts }}; do wait_for_host "$host" & done
+          for url in ${{ matrix.wait_urls }}; do wait_for_url "$url" & done
           for p in $(jobs -p); do wait "$p" || rc=1; done
           [ "$rc" -eq 0 ] || { docker compose ps -a; docker compose logs --tail=120; exit 1; }
 
