@@ -15,9 +15,9 @@
 // You should have received a copy of the GNU General Public License
 // along with bmlt-workflow.  If not, see <http://www.gnu.org/licenses/>.
 
-import { userVariables } from "../../.testcaferc";
-import { bmltwf_admin } from './helpers/helper';
-import { Selector } from 'testcafe';
+import { userVariables } from "../../.testcaferc.cjs";
+import { bmltwf_admin } from './helpers/helper.js';
+import testcafe from 'testcafe'; const { Selector } = testcafe;
 
 // Define the base URL and REST paths
 const siteurl_single = userVariables.siteurl_single;
@@ -261,15 +261,17 @@ test(`${correspondenceEndpoint} should require authentication for GET but allow 
     // Check that the GET response is a 401 or 403 error
     await t.expect(getResponse.status === 401 || getResponse.status === 403).ok(`Expected 401 or 403 for GET, got ${getResponse.status}`);
     
-    // Test POST access without thread_id (should be denied with 401 or 403)
+    // Test POST access without thread_id (should be rejected). Anonymous users pass the
+    // permission check (submitters post via thread_id), so the handler rejects the missing
+    // thread_id with 400 rather than an auth error.
     const postResponseNoThread = await t.request({
         url: siteurl_single + correspondenceEndpoint,
         method: 'POST',
         body: { message: 'test message' }
     });
     
-    // Check that the POST response without thread_id is a 401 or 403 error
-    await t.expect(postResponseNoThread.status === 401 || postResponseNoThread.status === 403).ok(`Expected 401 or 403 for POST without thread_id, got ${postResponseNoThread.status}`);
+    // Check that the POST response without thread_id is rejected (400, 401 or 403)
+    await t.expect([400, 401, 403].includes(postResponseNoThread.status)).ok(`Expected 400, 401 or 403 for POST without thread_id, got ${postResponseNoThread.status}`);
     
     // Test POST access with thread_id (should be allowed but may return 400/403 for invalid thread)
     const postResponseWithThread = await t.request({

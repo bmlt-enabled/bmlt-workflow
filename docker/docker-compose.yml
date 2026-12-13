@@ -7,6 +7,23 @@ networks:
 
 services:
 
+  bmltmock:
+    image: mockoon/cli:latest
+    volumes:
+      - ../mockoon:/data:ro
+    # Each environment listens on the port saved in its file (bmlt3x 3001,
+    # geocode_off 3002, states_on 3003, unsupported 3004, zipandcountygeocode 3005,
+    # dbupgrade 3006, google-geocode 3010). Tests pick a mock by port, so these must not be remapped.
+    command:
+      - "--data"
+      - "/data/bmlt3x.json"
+      - "/data/bmlt3x-geocode_off.json"
+      - "/data/bmlt3x-states_on.json"
+      - "/data/bmlt unsupported.json"
+      - "/data/bmlt3x-zipandcountygeocode.json"
+      - "/data/bmlt3x-dbupgrade.json"
+      - "/data/google-geocode.json"
+
   wordpress-db:
     build:
       context: .
@@ -23,16 +40,22 @@ services:
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wordpress
       MYSQL_PASSWORD: wordpress
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -psomewordpress --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
 
   wordpress-php8-singlesite:
     build:
       context: .
       dockerfile: Dockerfile-wp-php8.3
     depends_on:
-      - wordpress-db
+      wordpress-db:
+        condition: service_healthy
     ports:
       - 80:80
-    restart: always
     command: /usr/local/bin/wp-install.sh
     tmpfs: 
       - /var/www/html
@@ -47,6 +70,7 @@ services:
       WORDPRESS_PORT: 80
       BMLT: ${BMLT}
       BMLT_PORT: ${BMLT_PORT}
+      BMLTWF_MOCK_GEOCODE_URL: ${BMLTWF_MOCK_GEOCODE_URL:-}
     volumes:
       - ../:/plugin
       - ./logs/:/var/log/apache2
@@ -58,11 +82,11 @@ services:
       context: .
       dockerfile: Dockerfile-wpmultisite-php8.3
     depends_on:
-      - wordpress-db
+      wordpress-db:
+        condition: service_healthy
     ports:
       - 81:81
     command: /usr/local/bin/wp-multisite-install.sh
-    restart: always
     tmpfs: 
       - /var/www/html
       - /var/log
@@ -79,6 +103,7 @@ services:
       NOPLUGIN: 'true'
       BMLT: ${BMLT}
       BMLT_PORT: ${BMLT_PORT}
+      BMLTWF_MOCK_GEOCODE_URL: ${BMLTWF_MOCK_GEOCODE_URL:-}
     volumes:
       - ../:/plugin
       - ./logs/:/var/log/apache2
@@ -89,9 +114,9 @@ services:
       context: .
       dockerfile: Dockerfile-wpmultisite-php8.3
     depends_on:
-      - wordpress-db
+      wordpress-db:
+        condition: service_healthy
     command: /usr/local/bin/wp-multisite-install.sh
-    restart: always
     ports:
       - 82:82
     tmpfs: 
@@ -109,6 +134,7 @@ services:
       WORDPRESS_PORT: 82
       BMLT: ${BMLT}
       BMLT_PORT: ${BMLT_PORT}
+      BMLTWF_MOCK_GEOCODE_URL: ${BMLTWF_MOCK_GEOCODE_URL:-}
     volumes:
       - ../:/plugin
       - ./logs/:/var/log/apache2
@@ -119,10 +145,10 @@ services:
       context: .
       dockerfile: Dockerfile-wp-php8.3
     depends_on:
-      - wordpress-db
+      wordpress-db:
+        condition: service_healthy
     ports:
       - 83:83
-    restart: always
     command: bash -c "/usr/local/bin/wp-install-dbupgrade.sh"
     tmpfs: 
       - /var/www/html
@@ -137,6 +163,7 @@ services:
       WORDPRESS_PORT: 83
       BMLT: ${BMLT}
       BMLT_PORT: ${BMLT_PORT}
+      BMLTWF_MOCK_GEOCODE_URL: ${BMLTWF_MOCK_GEOCODE_URL:-}
     volumes:
       - ../:/plugin
       - ../tests/dbupgrade:/sql-import

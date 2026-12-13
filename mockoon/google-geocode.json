@@ -1,0 +1,163 @@
+{
+  "uuid": "f36ee228-df61-4126-8e05-15e861bdaafc",
+  "lastMigration": 33,
+  "name": "Google geocode",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3010,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "b4a1e454-2933-423f-b340-2bf9f9452929",
+      "documentation": "Google Geocoding API stand-in (CI). Keyed on the address query param.",
+      "method": "get",
+      "endpoint": "maps/api/geocode/json",
+      "responses": [
+        {
+          "uuid": "07ed78f7-badc-4a01-888c-5133d736c563",
+          "body": "{\n  \"status\": \"OK\",\n  \"results\": [\n    {\n      \"formatted_address\": \"360 Warren Street, Brooklyn, NY 11201, USA\",\n      \"address_components\": [\n        {\n          \"long_name\": \"360\",\n          \"short_name\": \"360\",\n          \"types\": [\n            \"street_number\"\n          ]\n        },\n        {\n          \"long_name\": \"Warren Street\",\n          \"short_name\": \"Warren Street\",\n          \"types\": [\n            \"route\"\n          ]\n        },\n        {\n          \"long_name\": \"Brooklyn\",\n          \"short_name\": \"Brooklyn\",\n          \"types\": [\n            \"locality\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"Kings County\",\n          \"short_name\": \"Kings County\",\n          \"types\": [\n            \"administrative_area_level_2\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"New York\",\n          \"short_name\": \"NY\",\n          \"types\": [\n            \"administrative_area_level_1\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"United States\",\n          \"short_name\": \"US\",\n          \"types\": [\n            \"country\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"11201\",\n          \"short_name\": \"11201\",\n          \"types\": [\n            \"postal_code\"\n          ]\n        }\n      ],\n      \"geometry\": {\n        \"location\": {\n          \"lat\": 40.6857,\n          \"lng\": -73.9897\n        },\n        \"location_type\": \"ROOFTOP\",\n        \"viewport\": {\n          \"northeast\": {\n            \"lat\": 40.687,\n            \"lng\": -73.9884\n          },\n          \"southwest\": {\n            \"lat\": 40.6844,\n            \"lng\": -73.991\n          }\n        }\n      },\n      \"place_id\": \"mock_place_id\"\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Brooklyn",
+          "headers": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "address",
+              "value": "[Bb]rooklyn",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0c3beeee-1810-466a-afc8-790d1db65126",
+          "body": "{\n  \"status\": \"OK\",\n  \"results\": [\n    {\n      \"formatted_address\": \"360 Warren Street, Hudson, NY 12534, USA\",\n      \"address_components\": [\n        {\n          \"long_name\": \"360\",\n          \"short_name\": \"360\",\n          \"types\": [\n            \"street_number\"\n          ]\n        },\n        {\n          \"long_name\": \"Warren Street\",\n          \"short_name\": \"Warren Street\",\n          \"types\": [\n            \"route\"\n          ]\n        },\n        {\n          \"long_name\": \"Hudson\",\n          \"short_name\": \"Hudson\",\n          \"types\": [\n            \"locality\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"Columbia County\",\n          \"short_name\": \"Columbia County\",\n          \"types\": [\n            \"administrative_area_level_2\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"New York\",\n          \"short_name\": \"NY\",\n          \"types\": [\n            \"administrative_area_level_1\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"United States\",\n          \"short_name\": \"US\",\n          \"types\": [\n            \"country\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"12534\",\n          \"short_name\": \"12534\",\n          \"types\": [\n            \"postal_code\"\n          ]\n        }\n      ],\n      \"geometry\": {\n        \"location\": {\n          \"lat\": 42.2502,\n          \"lng\": -73.7896\n        },\n        \"location_type\": \"ROOFTOP\",\n        \"viewport\": {\n          \"northeast\": {\n            \"lat\": 42.2515,\n            \"lng\": -73.78829999999999\n          },\n          \"southwest\": {\n            \"lat\": 42.2489,\n            \"lng\": -73.7909\n          }\n        }\n      },\n      \"place_id\": \"mock_place_id\"\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Hudson",
+          "headers": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "address",
+              "value": "[Hh]udson",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a73f56c8-2356-45ab-8df9-0f3a3bff788d",
+          "body": "{\n  \"status\": \"OK\",\n  \"results\": [\n    {\n      \"formatted_address\": \"105 Avoca St, Randwick NSW 2031, Australia\",\n      \"address_components\": [\n        {\n          \"long_name\": \"105\",\n          \"short_name\": \"105\",\n          \"types\": [\n            \"street_number\"\n          ]\n        },\n        {\n          \"long_name\": \"Avoca Street\",\n          \"short_name\": \"Avoca St\",\n          \"types\": [\n            \"route\"\n          ]\n        },\n        {\n          \"long_name\": \"Randwick\",\n          \"short_name\": \"Randwick\",\n          \"types\": [\n            \"locality\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"Randwick City Council\",\n          \"short_name\": \"Randwick City Council\",\n          \"types\": [\n            \"administrative_area_level_2\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"New South Wales\",\n          \"short_name\": \"NSW\",\n          \"types\": [\n            \"administrative_area_level_1\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"Australia\",\n          \"short_name\": \"AU\",\n          \"types\": [\n            \"country\",\n            \"political\"\n          ]\n        },\n        {\n          \"long_name\": \"2031\",\n          \"short_name\": \"2031\",\n          \"types\": [\n            \"postal_code\"\n          ]\n        }\n      ],\n      \"geometry\": {\n        \"location\": {\n          \"lat\": -33.9172983,\n          \"lng\": 151.2412753\n        },\n        \"location_type\": \"ROOFTOP\",\n        \"viewport\": {\n          \"northeast\": {\n            \"lat\": -33.9159493,\n            \"lng\": 151.2426243\n          },\n          \"southwest\": {\n            \"lat\": -33.9186473,\n            \"lng\": 151.2399263\n          }\n        }\n      },\n      \"place_id\": \"mock_place_id\"\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Default (Randwick)",
+          "headers": [
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "type": "http",
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "b4a1e454-2933-423f-b340-2bf9f9452929"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
