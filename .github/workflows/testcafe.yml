@@ -57,9 +57,9 @@ jobs:
               tests/testcafe/multisite_single_e2e_test.js
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -109,7 +109,7 @@ jobs:
           BMLT: bmltmock
         run: ./node_modules/.bin/testcafe chrome:headless ${{ matrix.tests }} --skip-js-errors --screenshots path=artifacts,takeOnFails=true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: testcafe-${{ matrix.name }}
