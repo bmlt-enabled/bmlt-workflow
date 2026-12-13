@@ -1439,7 +1439,7 @@ class SubmissionsHandler
         $sblist = $this->bmlt_integration->getServiceBodies();
         if(\is_wp_error(($sblist)))
         {
-            return $this->bmltwf_rest_error(__('Error retrieving service bodies'), 422);
+            return $this->bmltwf_rest_error(__('Error retrieving service bodies', 'bmlt-workflow'), 422);
         }
         $this->debug_log("retrieved sblist ");
         $this->debug_log($sblist);

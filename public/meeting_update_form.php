@@ -153,7 +153,7 @@ wp_nonce_field('wp_rest', '_wprestnonce');
                                 </label>
                                 <div class="bmltwf_right">
                                     <?php echo __( 'You can use this option to temporarily hide your meeting, such as a temporary venue closure,', 'bmlt-workflow' ); ?>
-                                    <br><?php echo __('or to reopen your meeting after it has been temporarily closed'); ?>
+                                    <br><?php echo __('or to reopen your meeting after it has been temporarily closed', 'bmlt-workflow'); ?>
                                 </div>
                             </div>
                             <select class="meeting-input" name="published" id="published">
