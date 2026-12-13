@@ -38,7 +38,13 @@ echo '<div class="bmltwf_banner"></div>';
 wp_nonce_field('wp_rest', '_wprestnonce');
 echo '<hr class="bmltwf-error-message">';
 
-echo '<div class="wrap"><h5 align="right">';
+echo '<div class="wrap">';
+echo '<div class="card">';
+echo '<h3>' . esc_html__('Support the BMLT Project', 'bmlt-workflow') . '</h3>';
+echo '<p>' . esc_html__('BMLT Workflow is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'bmlt-workflow') . '</p>';
+echo '<p><a href="' . esc_url(BMLTWF_DONATE_URL) . '" target="_blank" rel="noopener noreferrer" class="button button-primary">' . esc_html__('Donate', 'bmlt-workflow') . '</a></p>';
+echo '</div>';
+echo '<h5 align="right">';
 echo __( 'Plugin Version ', 'bmlt-workflow');
 echo BMLTWF_PLUGIN_VERSION;
 echo '</h5>';

@@ -1,3 +1,10 @@
+## 1.2.5 (December 13, 2026)
+- Updated Italian translation for 1.2.x (thanks to na-italia.org), covering geocoding, timezone, correspondence and the other strings added since 1.1.x.
+- Fixes the submissions admin screen (Approve, Reject, Delete, etc.) never being translated: its script translations were registered against the wrong script handle.
+- Fixes the shared SUCCESS / ERROR notices never being translated on the meeting update form and admin pages.
+- Adds the missing `bmlt-workflow` text domain to a few strings (temporary meeting closure help on the meeting update form, virtual meeting and debug logging help on the options page, and the "Error retrieving service bodies" REST error) so they can be translated.
+- Regenerates `lang/bmlt-workflow.pot` from the current source (it was last generated for 1.1.8) and merges it into the French and Italian translations.
+
 ## 1.2.4 (November 12, 2026)
 - #239 Fixes the whole site slowing to ~35-40s per page (and fatal errors on form pages) when the configured BMLT Root Server is slow or unreachable: server info lookups now use a short 5s timeout, failures are briefly cached so an unreachable server no longer triggers a blocking network call on every page load, REST request and 404, and the version lookup is no longer made during plugin bootstrap on every request.
 - The meeting update form now shows an inline error notice instead of a fatal `wp_die()` when the BMLT server can't be reached, so the rest of the page still renders.

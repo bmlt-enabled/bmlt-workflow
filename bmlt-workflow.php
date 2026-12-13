@@ -20,7 +20,7 @@
  * Plugin Name: BMLT Workflow
  * Plugin URI: https://github.com/bmlt-enabled/bmlt-workflow
  * Description: Workflows for BMLT meeting management!
- * Version: 1.2.4
+ * Version: 1.2.5
  * Requires at least: 5.2
  * Author: @nigel-bmlt
  * Author URI: https://github.com/nigel-bmlt
@@ -29,7 +29,8 @@
  **/
 
 
-define('BMLTWF_PLUGIN_VERSION', '1.2.4');
+define('BMLTWF_PLUGIN_VERSION', '1.2.5');
+define('BMLTWF_DONATE_URL', 'https://bmltproject.org/donate/');
 
 if ((!defined('ABSPATH') && (!defined('BMLTWF_RUNNING_UNDER_PHPUNIT')))) exit; // die if being called directly
 
@@ -102,6 +103,7 @@ if (!class_exists('bmltwf_plugin')) {
             add_shortcode('bmltwf-meeting-update-form', array(&$this, 'bmltwf_meeting_update_form'));
             add_shortcode('bmltwf-correspondence-form', array(&$this, 'bmltwf_correspondence_form'));
             add_filter('plugin_action_links', array(&$this, 'bmltwf_add_plugin_link'), 10, 2);
+            add_filter('plugin_row_meta', array(&$this, 'bmltwf_add_plugin_row_meta'), 10, 2);
             add_action('user_register', array(&$this, 'bmltwf_add_capability'), 10, 1);
             register_activation_hook(__FILE__, array(&$this, 'bmltwf_install'));
         }
@@ -199,6 +201,7 @@ if (!class_exists('bmltwf_plugin')) {
             $this->prevent_cache_enqueue_script('bmltwf-meeting-update-form-js', array('jquery', 'wp-i18n'), 'js/meeting_update_form.js');
             $this->prevent_cache_enqueue_style('bmltwf-meeting-update-form-css', false, 'css/meeting_update_form.css');
             $this->prevent_cache_enqueue_script('bmltwf-general-js', array('jquery', 'wp-i18n'), 'js/script_includes.js');
+            wp_set_script_translations('bmltwf-general-js', 'bmlt-workflow', plugin_dir_path(__FILE__) . 'lang/');
             wp_enqueue_style('dashicons');
 
             // jquery validation
@@ -346,6 +349,7 @@ if (!class_exists('bmltwf_plugin')) {
             }
 
             $this->prevent_cache_enqueue_script('bmltwfjs', array('jquery', 'wp-i18n'), 'js/script_includes.js');
+            wp_set_script_translations('bmltwfjs', 'bmlt-workflow', plugin_dir_path(__FILE__) . 'lang/');
 
             switch ($hook) {
 
@@ -475,7 +479,7 @@ if (!class_exists('bmltwf_plugin')) {
                     $script .= 'var bmltwf_correspondence_enabled = ' . $correspondence_enabled . ';';
 
                     wp_add_inline_script('bmltwf-admin-submissions-js', $script, 'before');
-                    wp_set_script_translations('bmltwf-admin-submissions', 'bmlt-workflow', plugin_dir_path(__FILE__) . 'lang/');
+                    wp_set_script_translations('bmltwf-admin-submissions-js', 'bmlt-workflow', plugin_dir_path(__FILE__) . 'lang/');
 
                     break;
 
@@ -569,6 +573,15 @@ if (!class_exists('bmltwf_plugin')) {
             }
 
             return array_merge($new_actions, $plugin_actions);
+        }
+
+        public function bmltwf_add_plugin_row_meta($plugin_meta, $plugin_file)
+        {
+            if (basename(plugin_dir_path(__FILE__)) . '/bmlt-workflow.php' === $plugin_file) {
+                $plugin_meta[] = '<a href="' . esc_url(BMLTWF_DONATE_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Donate', 'bmlt-workflow') . '</a>';
+            }
+
+            return $plugin_meta;
         }
 
         public function bmltwf_rest_controller()
@@ -1686,7 +1699,7 @@ if (!class_exists('bmltwf_plugin')) {
 
             echo '<div class="bmltwf_info_text">';
             echo '<br>';
-            echo __('This option determines whether virtual meeting configuration, such as url, extra info and dialin number, are removed when the meeting venue type is changed to a face to face meeting.');
+            echo __('This option determines whether virtual meeting configuration, such as url, extra info and dialin number, are removed when the meeting venue type is changed to a face to face meeting.', 'bmlt-workflow');
             echo '<br><br>';
             echo __('If this is set to false, the virtual meeting settings will be retained in BMLT.', 'bmlt-workflow');
             echo '<br><br>';
@@ -2095,9 +2108,9 @@ if (!class_exists('bmltwf_plugin')) {
 
             echo '<div class="bmltwf_info_text">';
             echo '<br>';
-            echo __('This option enables or disables debug logging for the plugin.');
+            echo __('This option enables or disables debug logging for the plugin.', 'bmlt-workflow');
             echo '<br><br>';
-            echo __('If this is set to true, debug information will be written to the database.');
+            echo __('If this is set to true, debug information will be written to the database.', 'bmlt-workflow');
             echo '<br><br>';
             echo '</div>';
 

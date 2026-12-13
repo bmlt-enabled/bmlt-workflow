@@ -1,49 +1,2422 @@
-# Copyright (C) 2023 @nigel-bmlt
+# Copyright (C) 2026 @nigel-bmlt
 # This file is distributed under the same license as the BMLT Workflow plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: BMLT Workflow 1.1.8\n"
+"Project-Id-Version: BMLT Workflow 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bmlt-workflow\n"
-"Last-Translator: nigel-bmlt <nigel-bmlt@gmail.com>\n"
-"Language-Team: nigel-bmlt <nigel-bmlt@gmail.com>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-03T11:09:46+00:00\n"
+"POT-Creation-Date: 2026-12-13T14:55:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bmlt-workflow\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: assets\n"
-"X-Poedit-SearchPathExcluded-1: css\n"
-"X-Poedit-SearchPathExcluded-2: docker\n"
-"X-Poedit-SearchPathExcluded-3: images\n"
-"X-Poedit-SearchPathExcluded-4: lang\n"
-"X-Poedit-SearchPathExcluded-5: mockoon\n"
-"X-Poedit-SearchPathExcluded-6: support\n"
-"X-Poedit-SearchPathExcluded-7: tests\n"
-"X-Poedit-SearchPathExcluded-8: thirdparty\n"
-"X-Poedit-SearchPathExcluded-9: vendor\n"
-"X-Poedit-SearchPathExcluded-10: node_modules\n"
 
 #. Plugin Name of the plugin
+#: bmlt-workflow.php
 msgid "BMLT Workflow"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: bmlt-workflow.php
 msgid "https://github.com/bmlt-enabled/bmlt-workflow"
 msgstr ""
 
 #. Description of the plugin
+#: bmlt-workflow.php
 msgid "Workflows for BMLT meeting management!"
 msgstr ""
 
 #. Author of the plugin
+#: bmlt-workflow.php
 msgid "@nigel-bmlt"
 msgstr ""
 
 #. Author URI of the plugin
+#: bmlt-workflow.php
 msgid "https://github.com/nigel-bmlt"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:42
+msgid "Plugin Version "
+msgstr ""
+
+#: admin/admin_options_tabbed.php:46
+msgid "For BMLT Workflow plugin issues, bugs or suggestions please raise them at"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:48
+msgid " or chat to us on bmlt-enabled slack, <b>#wordpress-bmlt-workflow</b>!"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:50
+msgid "Plugin documentation can be found at"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:55
+msgid "BMLT Configuration"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:56
+msgid "Form Settings"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:57
+msgid "Email Templates"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:58
+msgid "Advanced"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:91
+msgid "Enter your BMLT Root Server address, and a BMLT Root Server username and password."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:96
+msgid "BMLT Root Server Address"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:100
+msgid "Username"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:103
+msgid "Password"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:110
+msgid "The BMLT root server username and password is used to action meeting approvals/rejections as well as perform any BMLT related actions on the Wordpress users behalf."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:111
+msgid "This user must be configured as a service body administrator and have access within the BMLT Root Server to edit all service bodies that are used in BMLTWF form submissions."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:113
+msgid "The server address is the full URL to your BMLT Root Server installation. For example: <code>https://na.test.zzz/main_server/</code>"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:123
+msgid "WARNING: If you proceed with the restore, your existing plugin configuration, including submissions, settings and service bodies will be removed."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:124
+#: admin/admin_options_tabbed.php:135
+msgid "this only affects the plugin configuration within Wordpress. Nothing outside of this, particularly any BMLT configuration, will be touched."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:125
+#: admin/admin_options_tabbed.php:137
+msgid "Are you sure you wish to do this?"
+msgstr ""
+
+#: admin/admin_options_tabbed.php:132
+msgid "WARNING: Changing the BMLT Root Server settings will remove your service body configuration and existing submissions within the plugin."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:133
+msgid "Use the BACKUP option before pressing Ok if you do not wish to lose your submissions."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:134
+msgid "If you press Ok, your service bodies, service body permissions and ALL SUBMISSIONS will be removed."
+msgstr ""
+
+#: admin/admin_options_tabbed.php:139
+msgid "Yes I'm sure!"
+msgstr ""
+
+#: admin/admin_service_bodies.php:26
+msgid "BMLTWF Plugin Error: BMLT Root Server not configured and tested."
+msgstr ""
+
+#: admin/admin_service_bodies.php:35
+msgid "Service Body Configuration"
+msgstr ""
+
+#: admin/admin_service_bodies.php:38
+msgid "Service bodies are retrieved from BMLT Root Server using the BMLT Root Server details configured on the option page."
+msgstr ""
+
+#: admin/admin_service_bodies.php:39
+msgid "You can configure which service areas are visible to the end-users using the <code>Display on end-user Form</code> checkbox."
+msgstr ""
+
+#: admin/admin_service_bodies.php:40
+msgid "You can select users from your Wordpress userlist and grant them access to your service areas in the <code>Wordpress Users with Access</code> column. These users will only be given access to the submission admin page, and only submissions from their service areas will be visible to approve."
+msgstr ""
+
+#: admin/admin_service_bodies.php:41
+msgid "Wordpress admins or multisite superadmins will always have access to all submissions, so there is no need to add them individually"
+msgstr ""
+
+#: admin/admin_service_bodies.php:42
+msgid "Note: Settings will only be applied when the 'Save Settings' button is pressed."
+msgstr ""
+
+#: admin/admin_service_bodies.php:50
+#: admin/admin_submissions.php:278
+#: admin/admin_submissions.php:292
+#: public/meeting_update_form.php:189
+msgid "Service Body"
+msgstr ""
+
+#: admin/admin_service_bodies.php:51
+msgid "Description"
+msgstr ""
+
+#: admin/admin_service_bodies.php:52
+msgid "Wordpress Users with Access"
+msgstr ""
+
+#: admin/admin_service_bodies.php:53
+msgid "Display on end-user Form"
+msgstr ""
+
+#: admin/admin_service_bodies.php:59
+msgid "Save Settings"
+msgstr ""
+
+#: admin/admin_submissions.php:30
+#: admin/admin_submissions.php:40
+msgid "Approval note:"
+msgstr ""
+
+#: admin/admin_submissions.php:34
+msgid "You can use the quickedit function to make any extra changes before approval."
+msgstr ""
+
+#: admin/admin_submissions.php:44
+msgid "Choose whether you'd like the meeting to be deleted from BMLT, or marked as unpublished."
+msgstr ""
+
+#: admin/admin_submissions.php:45
+#: bmlt-workflow.php:1641
+msgid "Unpublish"
+msgstr ""
+
+#: admin/admin_submissions.php:46
+#: bmlt-workflow.php:1643
+#: js/admin_submissions.js:537
+msgid "Delete"
+msgstr ""
+
+#: admin/admin_submissions.php:51
+msgid "This change cannot be undone. Use this to remove an entirely unwanted submission from the list."
+msgstr ""
+
+#: admin/admin_submissions.php:52
+msgid "Are you sure you would like to delete this submission completely?"
+msgstr ""
+
+#: admin/admin_submissions.php:57
+msgid "This change cannot be undone. Use this to remove entirely unwanted submissions from the list."
+msgstr ""
+
+#: admin/admin_submissions.php:59
+msgid "Are you sure you would like to delete these submissions completely?"
+msgstr ""
+
+#: admin/admin_submissions.php:68
+msgid "Are you sure you would like to reject this submission?"
+msgstr ""
+
+#: admin/admin_submissions.php:80
+msgid "Highlighted fields are from the user submission and your changes and will be stored when the QuickEdit is saved."
+msgstr ""
+
+#: admin/admin_submissions.php:85
+#: src/REST/Handlers/SubmissionsHandler.php:1492
+#: js/admin_submissions.js:651
+#: js/admin_submissions.js:856
+msgid "Meeting Name"
+msgstr ""
+
+#: admin/admin_submissions.php:87
+#: bmlt-workflow.php:1724
+#: public/meeting_update_form.php:126
+#: src/REST/Handlers/SubmissionsHandler.php:1559
+#: src/REST/Handlers/SubmissionsHandler.php:1569
+#: js/admin_submissions.js:967
+msgid "Meeting Formats"
+msgstr ""
+
+#: admin/admin_submissions.php:103
+#: public/meeting_update_form.php:79
+#: src/REST/Handlers/SubmissionsHandler.php:1495
+#: js/admin_submissions.js:893
+msgid "Start Time"
+msgstr ""
+
+#: admin/admin_submissions.php:108
+msgid "day"
+msgstr ""
+
+#: admin/admin_submissions.php:110
+#: public/meeting_update_form.php:69
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:174
+#: js/meeting_update_form.js:26
+msgid "Sunday"
+msgstr ""
+
+#: admin/admin_submissions.php:111
+#: public/meeting_update_form.php:70
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:175
+#: js/meeting_update_form.js:26
+msgid "Monday"
+msgstr ""
+
+#: admin/admin_submissions.php:112
+#: public/meeting_update_form.php:71
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:176
+#: js/meeting_update_form.js:26
+msgid "Tuesday"
+msgstr ""
+
+#: admin/admin_submissions.php:113
+#: public/meeting_update_form.php:72
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:177
+#: js/meeting_update_form.js:27
+msgid "Wednesday"
+msgstr ""
+
+#: admin/admin_submissions.php:114
+#: public/meeting_update_form.php:73
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:178
+#: js/meeting_update_form.js:27
+msgid "Thursday"
+msgstr ""
+
+#: admin/admin_submissions.php:115
+#: public/meeting_update_form.php:74
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:179
+#: js/meeting_update_form.js:27
+msgid "Friday"
+msgstr ""
+
+#: admin/admin_submissions.php:116
+#: public/meeting_update_form.php:75
+#: src/REST/Handlers/SubmissionsHandler.php:1528
+#: js/admin_submissions.js:180
+#: js/meeting_update_form.js:27
+msgid "Saturday"
+msgstr ""
+
+#: admin/admin_submissions.php:120
+#: public/meeting_update_form.php:83
+#: src/REST/Handlers/SubmissionsHandler.php:1498
+#: js/admin_submissions.js:897
+msgid "Duration"
+msgstr ""
+
+#: admin/admin_submissions.php:152
+#: public/meeting_update_form.php:224
+#: src/REST/Handlers/SubmissionsHandler.php:1544
+#: js/admin_submissions.js:954
+msgid "Virtual Meeting Additional Info"
+msgstr ""
+
+#: admin/admin_submissions.php:156
+#: src/REST/Handlers/SubmissionsHandler.php:1547
+#: js/admin_submissions.js:957
+msgid "Virtual Meeting Phone Details"
+msgstr ""
+
+#: admin/admin_submissions.php:160
+#: public/meeting_update_form.php:213
+#: src/REST/Handlers/SubmissionsHandler.php:1550
+#: js/admin_submissions.js:960
+msgid "Virtual Meeting Link"
+msgstr ""
+
+#: admin/admin_submissions.php:164
+msgid "Additional Information (From Submission)"
+msgstr ""
+
+#: admin/admin_submissions.php:168
+#: public/meeting_update_form.php:299
+msgid "Meeting Comments (Publically displayed)"
+msgstr ""
+
+#: admin/admin_submissions.php:174
+#: js/admin_submissions.js:866
+#: js/admin_submissions.js:868
+msgid "Venue Type"
+msgstr ""
+
+#: admin/admin_submissions.php:176
+#: public/meeting_update_form.php:144
+#: public/meeting_update_form.php:200
+#: public/meeting_update_form.php:283
+msgid "Select one"
+msgstr ""
+
+#: admin/admin_submissions.php:177
+msgid "Face to Face"
+msgstr ""
+
+#: admin/admin_submissions.php:178
+msgid "Virtual only"
+msgstr ""
+
+#: admin/admin_submissions.php:179
+msgid "Hybrid (Virtual and Face to Face)"
+msgstr ""
+
+#: admin/admin_submissions.php:181
+msgid "Meeting Published?"
+msgstr ""
+
+#: admin/admin_submissions.php:183
+#: admin/admin_submissions.php:189
+#: public/meeting_update_form.php:276
+#: public/meeting_update_form.php:306
+msgid "Yes"
+msgstr ""
+
+#: admin/admin_submissions.php:184
+#: admin/admin_submissions.php:190
+#: public/meeting_update_form.php:277
+#: public/meeting_update_form.php:307
+msgid "No"
+msgstr ""
+
+#: admin/admin_submissions.php:187
+msgid "Publish on virtual.na.org?"
+msgstr ""
+
+#: admin/admin_submissions.php:193
+#: src/REST/Handlers/SubmissionsHandler.php:1501
+#: js/admin_submissions.js:901
+msgid "Location"
+msgstr ""
+
+#: admin/admin_submissions.php:195
+#: src/REST/Handlers/SubmissionsHandler.php:1504
+#: js/admin_submissions.js:904
+msgid "Street"
+msgstr ""
+
+#: admin/admin_submissions.php:197
+#: src/REST/Handlers/SubmissionsHandler.php:1507
+#: js/admin_submissions.js:907
+msgid "Location Info"
+msgstr ""
+
+#: admin/admin_submissions.php:199
+#: public/meeting_update_form.php:172
+msgid "City/Town/Suburb"
+msgstr ""
+
+#: admin/admin_submissions.php:221
+msgid "Meeting Geolocation (auto calculated)"
+msgstr ""
+
+#: admin/admin_submissions.php:222
+msgid "Latitude"
+msgstr ""
+
+#: admin/admin_submissions.php:224
+msgid "Longitude"
+msgstr ""
+
+#: admin/admin_submissions.php:231
+msgid "Meeting Timezone (required)"
+msgstr ""
+
+#: admin/admin_submissions.php:232
+msgid "Timezone"
+msgstr ""
+
+#: admin/admin_submissions.php:234
+msgid "Select a timezone"
+msgstr ""
+
+#: admin/admin_submissions.php:248
+msgid "Meeting Submissions"
+msgstr ""
+
+#: admin/admin_submissions.php:265
+msgid "New Feature Available: Correspondence"
+msgstr ""
+
+#: admin/admin_submissions.php:266
+msgid "You can now communicate directly with meeting submitters through the correspondence feature. To enable this feature, please configure a correspondence page in the"
+msgstr ""
+
+#: admin/admin_submissions.php:266
+msgid "Configuration settings"
+msgstr ""
+
+#: admin/admin_submissions.php:275
+#: admin/admin_submissions.php:289
+msgid "ID"
+msgstr ""
+
+#: admin/admin_submissions.php:276
+#: admin/admin_submissions.php:290
+#: js/admin_submissions.js:817
+msgid "Submitter Name"
+msgstr ""
+
+#: admin/admin_submissions.php:277
+#: admin/admin_submissions.php:291
+#: js/admin_submissions.js:814
+msgid "Submitter Email"
+msgstr ""
+
+#: admin/admin_submissions.php:279
+#: admin/admin_submissions.php:293
+msgid "Change Summary"
+msgstr ""
+
+#: admin/admin_submissions.php:280
+#: admin/admin_submissions.php:294
+msgid "Submission Time"
+msgstr ""
+
+#: admin/admin_submissions.php:281
+#: admin/admin_submissions.php:295
+msgid "Change Time"
+msgstr ""
+
+#: admin/admin_submissions.php:282
+#: admin/admin_submissions.php:296
+msgid "Changed By"
+msgstr ""
+
+#: admin/admin_submissions.php:283
+#: admin/admin_submissions.php:297
+msgid "Submission Status"
+msgstr ""
+
+#: admin/admin_submissions.php:284
+#: admin/admin_submissions.php:298
+msgid "More Info"
+msgstr ""
+
+#: bmlt-workflow.php:157
+#: public/correspondence_form.php:37
+#: js/admin_submissions.js:1195
+msgid "Loading correspondence..."
+msgstr ""
+
+#: bmlt-workflow.php:158
+msgid "Error loading correspondence. Please check the URL and try again."
+msgstr ""
+
+#: bmlt-workflow.php:159
+#: public/correspondence_form.php:42
+msgid "Reply"
+msgstr ""
+
+#: bmlt-workflow.php:160
+#: public/correspondence_form.php:46
+#: js/admin_submissions.js:1200
+msgid "Send"
+msgstr ""
+
+#: bmlt-workflow.php:161
+#: public/correspondence_form.php:47
+#: js/admin_submissions.js:1334
+msgid "Cancel"
+msgstr ""
+
+#: bmlt-workflow.php:162
+#: public/correspondence_form.php:44
+msgid "Your reply..."
+msgstr ""
+
+#: bmlt-workflow.php:163
+msgid "Your reply has been sent."
+msgstr ""
+
+#: bmlt-workflow.php:164
+msgid "Error sending reply. Please try again."
+msgstr ""
+
+#: bmlt-workflow.php:185
+msgid "BMLT Workflow Plugin Error"
+msgstr ""
+
+#: bmlt-workflow.php:195
+msgid "BMLT Root Server not configured and tested."
+msgstr ""
+
+#: bmlt-workflow.php:228
+msgid "Unable to retrieve meeting counties from BMLT server."
+msgstr ""
+
+#: bmlt-workflow.php:239
+msgid "Unable to retrieve meeting states/provinces from BMLT server."
+msgstr ""
+
+#: bmlt-workflow.php:250
+msgid "Unable to retrieve meeting formats from BMLT server."
+msgstr ""
+
+#: bmlt-workflow.php:266
+msgid "Service bodies not configured."
+msgstr ""
+
+#: bmlt-workflow.php:530
+#: bmlt-workflow.php:531
+msgid "Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:540
+#: bmlt-workflow.php:541
+msgid "Workflow Submissions"
+msgstr ""
+
+#: bmlt-workflow.php:550
+#: bmlt-workflow.php:551
+msgid "Service Bodies"
+msgstr ""
+
+#: bmlt-workflow.php:604
+msgid "BMLT Workflow: set a Default Timezone"
+msgstr ""
+
+#: bmlt-workflow.php:609
+#, php-format
+msgid "Meeting approvals now require a valid timezone. Set a site-wide <a href=\"%1$s\">Default Timezone</a> (or pick one per meeting on the submission review screen) so approvals are not blocked. <a href=\"%2$s\">Dismiss this notice</a>."
+msgstr ""
+
+#: bmlt-workflow.php:650
+msgid "Email from address"
+msgstr ""
+
+#: bmlt-workflow.php:669
+msgid "Default meeting timezone"
+msgstr ""
+
+#: bmlt-workflow.php:681
+msgid "Default behaviour when closing meetings"
+msgstr ""
+
+#: bmlt-workflow.php:693
+#: bmlt-workflow.php:1156
+msgid "Trusted servants can delete submissions"
+msgstr ""
+
+#: bmlt-workflow.php:706
+msgid "Remove virtual meeting details on venue change"
+msgstr ""
+
+#: bmlt-workflow.php:718
+#: bmlt-workflow.php:2107
+msgid "Enable debug logging"
+msgstr ""
+
+#: bmlt-workflow.php:730
+msgid "Correspondence page for email links"
+msgstr ""
+
+#: bmlt-workflow.php:742
+msgid "Option to enable displaying nation field to end users"
+msgstr ""
+
+#: bmlt-workflow.php:754
+msgid "Display name for nation field"
+msgstr ""
+
+#: bmlt-workflow.php:766
+msgid "Option to enable displaying subprovince field to end users"
+msgstr ""
+
+#: bmlt-workflow.php:778
+msgid "Display name for subprovince field"
+msgstr ""
+
+#: bmlt-workflow.php:790
+#: bmlt-workflow.php:802
+msgid "optional field for location_province"
+msgstr ""
+
+#: bmlt-workflow.php:814
+#: bmlt-workflow.php:826
+msgid "optional field for postcode"
+msgstr ""
+
+#: bmlt-workflow.php:838
+msgid "required field for meeting format"
+msgstr ""
+
+#: bmlt-workflow.php:850
+msgid "Email template for submitter"
+msgstr ""
+
+#: bmlt-workflow.php:862
+msgid "Email subject for submitter notifications"
+msgstr ""
+
+#: bmlt-workflow.php:865
+#: bmlt-workflow.php:2005
+msgid "NA Meeting Change Request Acknowledgement - Submission ID {field:change_id}"
+msgstr ""
+
+#: bmlt-workflow.php:874
+msgid "Toggle for FSO feature"
+msgstr ""
+
+#: bmlt-workflow.php:886
+msgid "Email template for FSO"
+msgstr ""
+
+#: bmlt-workflow.php:898
+msgid "Email subject for FSO notifications"
+msgstr ""
+
+#: bmlt-workflow.php:901
+#: bmlt-workflow.php:2007
+msgid "Starter Kit Request"
+msgstr ""
+
+#: bmlt-workflow.php:910
+msgid "FSO email address"
+msgstr ""
+
+#: bmlt-workflow.php:922
+msgid "Email template for correspondence notifications to submitters"
+msgstr ""
+
+#: bmlt-workflow.php:934
+msgid "Email subject for correspondence notifications to submitters"
+msgstr ""
+
+#: bmlt-workflow.php:937
+#: bmlt-workflow.php:2012
+#: src/BMLTWF_Email.php:245
+msgid "New correspondence about your meeting submission"
+msgstr ""
+
+#: bmlt-workflow.php:946
+msgid "Email template for correspondence notifications to admins"
+msgstr ""
+
+#: bmlt-workflow.php:958
+msgid "Email subject for correspondence notifications to admins"
+msgstr ""
+
+#: bmlt-workflow.php:961
+#: bmlt-workflow.php:2014
+msgid "New correspondence received - Submission ID {field:change_id}"
+msgstr ""
+
+#: bmlt-workflow.php:970
+msgid "Email template for admin notifications of new submissions"
+msgstr ""
+
+#: bmlt-workflow.php:982
+msgid "Email subject for admin notifications of new submissions"
+msgstr ""
+
+#: bmlt-workflow.php:985
+#: bmlt-workflow.php:2016
+msgid "[bmlt-workflow] {field:submission_type} request received - {field:service_body_name} - Change ID #{field:change_id}"
+msgstr ""
+
+#: bmlt-workflow.php:994
+msgid "Meeting sort order in meeting update form"
+msgstr ""
+
+#: bmlt-workflow.php:1033
+msgid "BMLT Root Server Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1041
+msgid "Auto Geocoding Root Server Settings"
+msgstr ""
+
+#: bmlt-workflow.php:1049
+msgid "Geocoding"
+msgstr ""
+
+#: bmlt-workflow.php:1058
+msgid "Meeting Update Form Shortcode"
+msgstr ""
+
+#: bmlt-workflow.php:1066
+msgid "Optional form fields"
+msgstr ""
+
+#: bmlt-workflow.php:1074
+msgid "Field Service Office configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1082
+#: bmlt-workflow.php:2135
+msgid "Correspondence Page"
+msgstr ""
+
+#: bmlt-workflow.php:1090
+msgid "Meeting Sort Order"
+msgstr ""
+
+#: bmlt-workflow.php:1098
+msgid "Default Meeting Timezone"
+msgstr ""
+
+#: bmlt-workflow.php:1107
+msgid "Email From Address"
+msgstr ""
+
+#: bmlt-workflow.php:1115
+msgid "Email template used when sending a form submission notification"
+msgstr ""
+
+#: bmlt-workflow.php:1123
+msgid "Correspondence email template for submitters"
+msgstr ""
+
+#: bmlt-workflow.php:1131
+msgid "Correspondence email template for admins"
+msgstr ""
+
+#: bmlt-workflow.php:1139
+msgid "Admin notification email template"
+msgstr ""
+
+#: bmlt-workflow.php:1148
+msgid "Default for close meeting submission"
+msgstr ""
+
+#: bmlt-workflow.php:1164
+msgid "Remove Virtual Meeting details when venue is changed to 'face to face'"
+msgstr ""
+
+#: bmlt-workflow.php:1172
+msgid "Backup and Restore"
+msgstr ""
+
+#: bmlt-workflow.php:1180
+msgid "Enable Debug Logging"
+msgstr ""
+
+#: bmlt-workflow.php:1199
+msgid "Invalid FSO Enabled setting."
+msgstr ""
+
+#: bmlt-workflow.php:1215
+msgid "Invalid Postcode setting."
+msgstr ""
+
+#: bmlt-workflow.php:1231
+msgid "Invalid Nation setting."
+msgstr ""
+
+#: bmlt-workflow.php:1247
+msgid "Invalid Sub Province setting."
+msgstr ""
+
+#: bmlt-workflow.php:1263
+msgid "Invalid Province setting."
+msgstr ""
+
+#: bmlt-workflow.php:1285
+#: bmlt-workflow.php:1295
+msgid "Invalid email from address."
+msgstr ""
+
+#: bmlt-workflow.php:1309
+msgid "Invalid timezone. Please choose a valid IANA timezone."
+msgstr ""
+
+#: bmlt-workflow.php:1343
+#: bmlt-workflow.php:1353
+msgid "Invalid FSO email address."
+msgstr ""
+
+#: bmlt-workflow.php:1368
+msgid "Invalid \"delete closed meetings\" setting."
+msgstr ""
+
+#: bmlt-workflow.php:1384
+msgid "Invalid \"meeting formats required\" setting."
+msgstr ""
+
+#: bmlt-workflow.php:1397
+msgid "Invalid \"non admins can delete submissions\" setting."
+msgstr ""
+
+#: bmlt-workflow.php:1410
+msgid "Invalid \"remove virtual meeting details on venue change\" setting."
+msgstr ""
+
+#: bmlt-workflow.php:1417
+msgid "Your BMLT Root Server details are successfully configured."
+msgstr ""
+
+#: bmlt-workflow.php:1420
+msgid "Your BMLT Root Server details are not configured correctly."
+msgstr ""
+
+#: bmlt-workflow.php:1423
+msgid "Your service bodies are successfully configured."
+msgstr ""
+
+#: bmlt-workflow.php:1426
+msgid "Your service bodies are not configured and saved correctly. <a href=\"?bmltwf-submissions\">Fix</a>"
+msgstr ""
+
+#: bmlt-workflow.php:1430
+msgid "Cannot retrieve the BMLT Server Version"
+msgstr ""
+
+#: bmlt-workflow.php:1435
+msgid "Update BMLT Root Server Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1444
+msgid "Backup and Restore the entire plugin configuration, including all submission entries and plugin settings."
+msgstr ""
+
+#: bmlt-workflow.php:1448
+msgid "Backup Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1449
+msgid "Restore Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1458
+msgid "Use the shortcode <code>[bmltwf-meeting-update-form]</code> to generate a form. The form will be associated with service bodies configured on the Service Bodies configuration page."
+msgstr ""
+
+#: bmlt-workflow.php:1468
+#: bmlt-workflow.php:1486
+#: bmlt-workflow.php:1499
+msgid "will"
+msgstr ""
+
+#: bmlt-workflow.php:1471
+#: bmlt-workflow.php:1489
+#: bmlt-workflow.php:1502
+msgid "will not"
+msgstr ""
+
+#: bmlt-workflow.php:1475
+msgid "This plugin honours the BMLT Root Server Auto Geocoding settings. The $auto_geocoding_enabled setting is set to "
+msgstr ""
+
+#: bmlt-workflow.php:1478
+msgid "Meeting submissions "
+msgstr ""
+
+#: bmlt-workflow.php:1480
+msgid "be automatically geocoded on save"
+msgstr ""
+
+#: bmlt-workflow.php:1491
+msgid "Zip codes "
+msgstr ""
+
+#: bmlt-workflow.php:1493
+#: bmlt-workflow.php:1506
+msgid "be automatically added from geocoding results on save"
+msgstr ""
+
+#: bmlt-workflow.php:1504
+msgid "County "
+msgstr ""
+
+#: bmlt-workflow.php:1533
+msgid "Choose how meeting addresses are geocoded."
+msgstr ""
+
+#: bmlt-workflow.php:1535
+msgid "<b>Google Maps Key from BMLT</b> &ndash; geocode with the Google key scraped from your BMLT Root Server."
+msgstr ""
+
+#: bmlt-workflow.php:1536
+msgid "<b>Custom Google Maps Key</b> &ndash; geocode with a dedicated Google key you provide (also used for the map view)."
+msgstr ""
+
+#: bmlt-workflow.php:1537
+msgid "<b>BMLT Geo Service</b> &ndash; route geocoding and timezone lookups through a shared cached geo service."
+msgstr ""
+
+#: bmlt-workflow.php:1539
+msgid "Changes here save automatically."
+msgstr ""
+
+#: bmlt-workflow.php:1543
+msgid "Geocoding Source"
+msgstr ""
+
+#: bmlt-workflow.php:1545
+msgid "Google Maps Key from BMLT"
+msgstr ""
+
+#: bmlt-workflow.php:1546
+msgid "Custom Google Maps Key"
+msgstr ""
+
+#: bmlt-workflow.php:1547
+msgid "BMLT Geo Service"
+msgstr ""
+
+#: bmlt-workflow.php:1553
+msgid "Google Maps Key"
+msgstr ""
+
+#: bmlt-workflow.php:1561
+msgid "Geo Service API Key"
+msgstr ""
+
+#: bmlt-workflow.php:1562
+msgid "key saved — enter a new key to change"
+msgstr ""
+
+#. translators: %s is the geo service registration URL
+#: bmlt-workflow.php:1567
+#, php-format
+msgid "Register for an account and generate an API key at %s"
+msgstr ""
+
+#: bmlt-workflow.php:1576
+msgid "Region Bias"
+msgstr ""
+
+#: bmlt-workflow.php:1577
+msgid "e.g. au"
+msgstr ""
+
+#: bmlt-workflow.php:1580
+msgid "Optional two-letter region code (e.g. <b>au</b>, <b>us</b>, <b>gb</b>) used to bias ambiguous addresses and bare postcodes toward the right country. Leave blank for no bias."
+msgstr ""
+
+#: bmlt-workflow.php:1585
+msgid "Test Configuration"
+msgstr ""
+
+#: bmlt-workflow.php:1586
+msgid "Geocoding test succeeded."
+msgstr ""
+
+#: bmlt-workflow.php:1587
+msgid "Geocoding test failed."
+msgstr ""
+
+#: bmlt-workflow.php:1596
+msgid "BMLT requires a timezone for every meeting. This default is a fallback, used only when a meeting's timezone cannot be determined automatically. If you use the BMLT Geo Service, each meeting's timezone is auto-detected from its coordinates (overriding this default), so you only need a default for meetings with no coordinates. If you geocode with Google directly, there is no timezone lookup, so this default supplies the timezone for every meeting."
+msgstr ""
+
+#: bmlt-workflow.php:1598
+msgid "If your region spans more than one timezone, leave this set to \"Choose per meeting\" so each meeting resolves its own zone - auto-detected via the Geo Service, or picked on the submission review screen - rather than all being stamped with a single default."
+msgstr ""
+
+#: bmlt-workflow.php:1601
+msgid "Default Timezone"
+msgstr ""
+
+#: bmlt-workflow.php:1603
+msgid "Choose per meeting"
+msgstr ""
+
+#: bmlt-workflow.php:1614
+msgid "The sender (From:) address of meeting update notification emails. Can contain a display name and email in the form <code>Display Name &lt;example@example.com&gt;</code> or just a standard email address."
+msgstr ""
+
+#: bmlt-workflow.php:1636
+msgid "Trusted servants approving a \"Close Meeting\" request can choose to either Delete or Unpublish. This option selects the default for all trusted servants."
+msgstr ""
+
+#: bmlt-workflow.php:1640
+msgid "Close meeting default"
+msgstr ""
+
+#: bmlt-workflow.php:1662
+msgid "This option determines whether trusted servants are able to delete submissions from the submissions list."
+msgstr ""
+
+#: bmlt-workflow.php:1664
+msgid "If this is set to false, then only Wordpress administrators will have delete submission functionality"
+msgstr ""
+
+#: bmlt-workflow.php:1669
+msgid "Trusted servants can delete submissions:"
+msgstr ""
+
+#: bmlt-workflow.php:1671
+#: bmlt-workflow.php:1700
+#: bmlt-workflow.php:1701
+#: bmlt-workflow.php:2109
+#: bmlt-workflow.php:2110
+msgid "True"
+msgstr ""
+
+#: bmlt-workflow.php:1673
+#: bmlt-workflow.php:1702
+#: bmlt-workflow.php:1703
+#: bmlt-workflow.php:2111
+#: bmlt-workflow.php:2112
+msgid "False"
+msgstr ""
+
+#: bmlt-workflow.php:1691
+msgid "This option determines whether virtual meeting configuration, such as url, extra info and dialin number, are removed when the meeting venue type is changed to a face to face meeting."
+msgstr ""
+
+#: bmlt-workflow.php:1693
+msgid "If this is set to false, the virtual meeting settings will be retained in BMLT."
+msgstr ""
+
+#: bmlt-workflow.php:1698
+msgid "Remove virtual meeting details when meetings are changed to face to face"
+msgstr ""
+
+#: bmlt-workflow.php:1711
+msgid "Optional form fields, available depending on how your service bodies use BMLT. These can be displayed, displayed and required, or hidden from your end users. You can also change the way some fields are labelled on the meeting change form."
+msgstr ""
+
+#: bmlt-workflow.php:1716
+msgid "BMLT Field Name"
+msgstr ""
+
+#: bmlt-workflow.php:1718
+msgid "Show on form"
+msgstr ""
+
+#: bmlt-workflow.php:1720
+msgid "Required Field"
+msgstr ""
+
+#: bmlt-workflow.php:1722
+msgid "Change displayname to"
+msgstr ""
+
+#: bmlt-workflow.php:1725
+#: bmlt-workflow.php:1996
+#: src/REST/Handlers/SubmissionsHandler.php:1519
+msgid "Nation"
+msgstr ""
+
+#: bmlt-workflow.php:1726
+msgid "State/Province"
+msgstr ""
+
+#: bmlt-workflow.php:1727
+msgid "County/Sub-Province"
+msgstr ""
+
+#: bmlt-workflow.php:1728
+msgid "Zip/Postal Code"
+msgstr ""
+
+#: bmlt-workflow.php:1786
+msgid "Enable this setting to display the starter kit option in the submission form and to configure the email address for your Field Service Office."
+msgstr ""
+
+#: bmlt-workflow.php:1803
+msgid "FSO Features"
+msgstr ""
+
+#: bmlt-workflow.php:1807
+msgid "Disabled"
+msgstr ""
+
+#: bmlt-workflow.php:1810
+msgid "Enabled"
+msgstr ""
+
+#: bmlt-workflow.php:1817
+msgid "The email address to notify the FSO that starter kits are required."
+msgstr ""
+
+#: bmlt-workflow.php:1823
+msgid "FSO Email Address"
+msgstr ""
+
+#: bmlt-workflow.php:1829
+msgid "This template will be used when emailing the FSO about starter kit requests."
+msgstr ""
+
+#: bmlt-workflow.php:1834
+#: bmlt-workflow.php:1859
+#: bmlt-workflow.php:1932
+#: bmlt-workflow.php:1954
+#: bmlt-workflow.php:1976
+msgid "Email Subject:"
+msgstr ""
+
+#: bmlt-workflow.php:1837
+#: bmlt-workflow.php:1862
+#: bmlt-workflow.php:1935
+#: bmlt-workflow.php:1957
+#: bmlt-workflow.php:1979
+msgid "Email Body:"
+msgstr ""
+
+#: bmlt-workflow.php:1843
+#: bmlt-workflow.php:1868
+#: bmlt-workflow.php:1940
+#: bmlt-workflow.php:1962
+#: bmlt-workflow.php:1985
+msgid "Copy default template to clipboard"
+msgstr ""
+
+#: bmlt-workflow.php:1854
+msgid "This template will be used when emailing a submitter about the meeting change they've requested."
+msgstr ""
+
+#: bmlt-workflow.php:1927
+msgid "This template will be used when sending correspondence notifications to submitters."
+msgstr ""
+
+#: bmlt-workflow.php:1949
+msgid "This template will be used when sending correspondence notifications to admins."
+msgstr ""
+
+#: bmlt-workflow.php:1971
+msgid "This template will be used when notifying admins about new meeting submissions."
+msgstr ""
+
+#: bmlt-workflow.php:1998
+msgid "Sub Province"
+msgstr ""
+
+#: bmlt-workflow.php:2000
+msgid "Province"
+msgstr ""
+
+#: bmlt-workflow.php:2002
+msgid "Postcode"
+msgstr ""
+
+#: bmlt-workflow.php:2047
+msgid "Invalid \"enable debug\" setting."
+msgstr ""
+
+#: bmlt-workflow.php:2061
+msgid "Invalid correspondence page selection."
+msgstr ""
+
+#: bmlt-workflow.php:2067
+msgid "Selected page does not exist or is not published."
+msgstr ""
+
+#: bmlt-workflow.php:2083
+msgid "Invalid meeting sort order setting."
+msgstr ""
+
+#: bmlt-workflow.php:2100
+msgid "This option enables or disables debug logging for the plugin."
+msgstr ""
+
+#: bmlt-workflow.php:2102
+msgid "If this is set to true, debug information will be written to the database."
+msgstr ""
+
+#: bmlt-workflow.php:2119
+msgid "Download Debug Log"
+msgstr ""
+
+#: bmlt-workflow.php:2130
+msgid "Select the WordPress page that contains the correspondence form shortcode <code>[bmltwf-correspondence-form]</code>. This page URL will be used in email notifications to submitters when new correspondence is available."
+msgstr ""
+
+#: bmlt-workflow.php:2137
+msgid "Select a page..."
+msgstr ""
+
+#: bmlt-workflow.php:2152
+msgid "No pages found with [bmltwf-correspondence-form] shortcode"
+msgstr ""
+
+#: bmlt-workflow.php:2179
+msgid "Choose how meetings are sorted in the meeting update form dropdown."
+msgstr ""
+
+#: bmlt-workflow.php:2183
+msgid "Sort meetings by"
+msgstr ""
+
+#: bmlt-workflow.php:2184
+msgid "Alphabetical (by meeting name)"
+msgstr ""
+
+#: bmlt-workflow.php:2186
+msgid "Day of week (then by time)"
+msgstr ""
+
+#: public/correspondence_form.php:32
+msgid "No correspondence thread specified."
+msgstr ""
+
+#: public/meeting_update_form.php:35
+msgid "Reason For Update"
+msgstr ""
+
+#: public/meeting_update_form.php:37
+msgid "Select Reason"
+msgstr ""
+
+#: public/meeting_update_form.php:38
+#: src/REST/Handlers/SubmissionsHandler.php:864
+#: js/admin_submissions.js:627
+#: js/correspondence_form.js:119
+msgid "New Meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:39
+msgid "Change Existing Meeting (including Temporary Closure)"
+msgstr ""
+
+#: public/meeting_update_form.php:40
+msgid "Permanently Close Meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:45
+msgid "Search For Meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:61
+msgid "Meeting Details"
+msgstr ""
+
+#: public/meeting_update_form.php:65
+msgid "Group Name"
+msgstr ""
+
+#: public/meeting_update_form.php:67
+#: src/REST/Handlers/SubmissionsHandler.php:1530
+#: js/admin_submissions.js:928
+msgid "Meeting Day"
+msgstr ""
+
+#: public/meeting_update_form.php:142
+msgid "Is this a virtual or hybrid meeting?"
+msgstr ""
+
+#: public/meeting_update_form.php:145
+msgid "No - Standard Face to Face meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:146
+msgid "Yes - Virtual only"
+msgstr ""
+
+#: public/meeting_update_form.php:147
+msgid "Yes - Hybrid (Virtual and Face to Face)"
+msgstr ""
+
+#: public/meeting_update_form.php:151
+msgid "Temporary Meeting Closures - Is this meeting published in the public meeting list?"
+msgstr ""
+
+#: public/meeting_update_form.php:155
+msgid "You can use this option to temporarily hide your meeting, such as a temporary venue closure,"
+msgstr ""
+
+#: public/meeting_update_form.php:156
+msgid "or to reopen your meeting after it has been temporarily closed"
+msgstr ""
+
+#: public/meeting_update_form.php:160
+msgid "Yes - Meeting will be shown in search"
+msgstr ""
+
+#: public/meeting_update_form.php:161
+msgid "No - Meeting will not be shown in search"
+msgstr ""
+
+#: public/meeting_update_form.php:165
+msgid "Location (eg: a building name)"
+msgstr ""
+
+#: public/meeting_update_form.php:167
+msgid "Street Address"
+msgstr ""
+
+#: public/meeting_update_form.php:169
+msgid "Extra Location Info (eg: Near the park)"
+msgstr ""
+
+#: public/meeting_update_form.php:193
+msgid "Creating a new meeting and unsure of your service body?"
+msgstr ""
+
+#: public/meeting_update_form.php:194
+msgid "Pick the closest match and leave us a note in the 'Any Other Comments' section below"
+msgstr ""
+
+#: public/meeting_update_form.php:210
+msgid "Virtual Meeting Options"
+msgstr ""
+
+#: public/meeting_update_form.php:217
+msgid "A URL for the virtual meeting eg:"
+msgstr ""
+
+#: public/meeting_update_form.php:228
+msgid "Additional information, such as a meeting ID and Password eg:"
+msgstr ""
+
+#: public/meeting_update_form.php:235
+msgid "Phone Meeting Dial-in Number"
+msgstr ""
+
+#: public/meeting_update_form.php:240
+msgid "Any phone dialin details for this virtual meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:247
+msgid "virtual.na.org - Is this meeting published in the global online meeting list?"
+msgstr ""
+
+#: public/meeting_update_form.php:251
+msgid "You can use this option to publish your virtual meeting"
+msgstr ""
+
+#: public/meeting_update_form.php:252
+msgid "to the online meeting list at virtualna.org"
+msgstr ""
+
+#: public/meeting_update_form.php:256
+msgid "Yes - Meeting will be shown in the virtual.na.org list"
+msgstr ""
+
+#: public/meeting_update_form.php:257
+msgid "No - Meeting will not be shown in the virtual.na.org list"
+msgstr ""
+
+#: public/meeting_update_form.php:267
+msgid "Personal Details (Confidential)"
+msgstr ""
+
+#: public/meeting_update_form.php:268
+msgid "First Name"
+msgstr ""
+
+#: public/meeting_update_form.php:270
+msgid "Last Initial"
+msgstr ""
+
+#: public/meeting_update_form.php:272
+msgid "Email Address"
+msgstr ""
+
+#: public/meeting_update_form.php:274
+msgid "Add your details as a contact for the group"
+msgstr ""
+
+#: public/meeting_update_form.php:279
+msgid "Contact Number"
+msgstr ""
+
+#: public/meeting_update_form.php:281
+msgid "Relationship to group"
+msgstr ""
+
+#: public/meeting_update_form.php:284
+msgid "Group Member"
+msgstr ""
+
+#: public/meeting_update_form.php:285
+msgid "Area Trusted Servant"
+msgstr ""
+
+#: public/meeting_update_form.php:286
+msgid "Regional Trusted Servant"
+msgstr ""
+
+#: public/meeting_update_form.php:287
+msgid "NA Member"
+msgstr ""
+
+#: public/meeting_update_form.php:288
+msgid "Not A Member"
+msgstr ""
+
+#: public/meeting_update_form.php:298
+msgid "Additional Information"
+msgstr ""
+
+#: public/meeting_update_form.php:300
+msgid "Any extra notes about this meeting. These notes will be displayed during a meeting search."
+msgstr ""
+
+#: public/meeting_update_form.php:301
+msgid "Any Other Comments"
+msgstr ""
+
+#: public/meeting_update_form.php:302
+msgid "Provide any more detail that may help us action your meeting change request"
+msgstr ""
+
+#: public/meeting_update_form.php:304
+msgid "Starter Kit Required"
+msgstr ""
+
+#: public/meeting_update_form.php:310
+#: js/admin_submissions.js:932
+msgid "Starter Kit Postal Address"
+msgstr ""
+
+#: public/meeting_update_form.php:320
+msgid "Submit Form"
+msgstr ""
+
+#: src/BMLT/Integration.php:276
+#: src/BMLT/Integration.php:282
+msgid "check BMLT server address"
+msgstr ""
+
+#: src/BMLT/Integration.php:287
+msgid "Invalid authentication response"
+msgstr ""
+
+#: src/BMLT/Integration.php:655
+#: src/BMLT/Integration.php:675
+#: src/BMLT/Integration.php:936
+#: src/BMLT/Integration.php:963
+msgid "BMLT Configuration Error - Unable to retrieve server info"
+msgstr ""
+
+#: src/BMLT/Integration.php:854
+msgid "Invalid meeting data format"
+msgstr ""
+
+#: src/BMLT/Integration.php:999
+msgid "Server error geolocating address: Could not retrieve geo service API key."
+msgstr ""
+
+#: src/BMLT/Integration.php:1020
+msgid "Server error geolocating address: Could not retrieve google maps key."
+msgstr ""
+
+#: src/BMLT/Integration.php:1036
+msgid "Server error geolocating address: Could not perform maps lookup"
+msgstr ""
+
+#: src/BMLT/Integration.php:1042
+msgid "Server error geolocating address: Nothing returned from google maps lookup"
+msgstr ""
+
+#: src/BMLT/Integration.php:1050
+msgid "Server error geolocating address: No google maps status code returned"
+msgstr ""
+
+#: src/BMLT/Integration.php:1053
+msgid "Server error geolocating address"
+msgstr ""
+
+#: src/BMLT/Integration.php:1057
+msgid "Could not geolocate meeting address. Please try amending the address with additional/correct details."
+msgstr ""
+
+#: src/BMLT/Integration.php:1070
+msgid "Invalid coordinates for timezone lookup."
+msgstr ""
+
+#: src/BMLT/Integration.php:1091
+msgid "Could not perform timezone lookup."
+msgstr ""
+
+#: src/BMLT/Integration.php:1098
+msgid "No timezone returned from timezone lookup."
+msgstr ""
+
+#: src/BMLT/Integration.php:1121
+msgid "Could not contact the geo service."
+msgstr ""
+
+#: src/BMLT/Integration.php:1150
+msgid "A timezone is required but none could be resolved. Please configure a default timezone, or select one for this meeting in the review screen."
+msgstr ""
+
+#: src/BMLT/Integration.php:1168
+msgid "Error unpacking password."
+msgstr ""
+
+#: src/BMLT/Integration.php:1175
+msgid "Error decrypting password."
+msgstr ""
+
+#: src/BMLT/Integration.php:1186
+msgid "No geo service API key configured."
+msgstr ""
+
+#: src/BMLT/Integration.php:1193
+msgid "Error decrypting geo service API key."
+msgstr ""
+
+#: src/BMLT/Integration.php:1256
+msgid "authenticateRootServer: Server Failure"
+msgstr ""
+
+#: src/BMLT/Integration.php:1262
+msgid "authenticateRootServer: Authentication Failure"
+msgstr ""
+
+#: src/BMLTWF_Email.php:134
+msgid "request received"
+msgstr ""
+
+#: src/BMLTWF_Email.php:134
+msgid "Change ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:153
+msgid "NA Meeting Change Request Acknowledgement - Submission ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:172
+msgid "Meeting Change Request Approved - Submission ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:176
+msgid "Your meeting change has been approved - change ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:178
+#: src/BMLTWF_Email.php:205
+msgid "Message from trusted servant"
+msgstr ""
+
+#: src/BMLTWF_Email.php:199
+msgid "NA Meeting Change Request Rejection - Submission ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:203
+msgid "Your meeting change has been rejected - change ID"
+msgstr ""
+
+#: src/BMLTWF_Email.php:226
+msgid "New Meeting Starter Kit Request"
+msgstr ""
+
+#: src/BMLTWF_Email.php:264
+msgid "New correspondence received - Submission ID"
+msgstr ""
+
+#: src/REST/Controller.php:402
+msgid "Access denied: You cannot view submissions."
+msgstr ""
+
+#: src/REST/Controller.php:412
+msgid "Access denied: You cannot view a submission."
+msgstr ""
+
+#: src/REST/Controller.php:424
+msgid "Access denied: You cannot approve this submission."
+msgstr ""
+
+#: src/REST/Controller.php:435
+msgid "Access denied: You cannot reject this submission."
+msgstr ""
+
+#: src/REST/Controller.php:455
+msgid "Access denied: You cannot delete this submission."
+msgstr ""
+
+#: src/REST/Controller.php:465
+msgid "Access denied: You cannot patch this submission."
+msgstr ""
+
+#: src/REST/Controller.php:484
+#: src/REST/Controller.php:494
+msgid "Access denied: You cannot post service_area updates."
+msgstr ""
+
+#: src/REST/Controller.php:505
+#: src/REST/Controller.php:516
+msgid "Access denied: You cannot post server updates."
+msgstr ""
+
+#: src/REST/Controller.php:527
+msgid "Access denied: You cannot patch server updates."
+msgstr ""
+
+#: src/REST/Controller.php:536
+msgid "Access denied: You cannot geolocate an address."
+msgstr ""
+
+#: src/REST/Controller.php:551
+msgid "Access denied: You cannot test the geo service configuration."
+msgstr ""
+
+#: src/REST/Controller.php:560
+msgid "Access denied: You cannot update the geo service configuration."
+msgstr ""
+
+#: src/REST/Controller.php:571
+msgid "Access denied: You cannot call the backup API."
+msgstr ""
+
+#: src/REST/Controller.php:582
+msgid "Access denied: You cannot call the restore API."
+msgstr ""
+
+#: src/REST/Controller.php:591
+msgid "Access denied: You cannot download debug logs."
+msgstr ""
+
+#: src/REST/Controller.php:600
+msgid "Access denied: You cannot update correspondence page settings."
+msgstr ""
+
+#: src/REST/Controller.php:609
+msgid "Access denied: You cannot view correspondence."
+msgstr ""
+
+#: src/REST/Controller.php:637
+msgid "Access denied: You cannot add correspondence."
+msgstr ""
+
+#: src/REST/HandlerCore.php:117
+msgid "Permission denied: You cannot access this submission"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:118
+msgid "Provided server does not appear to be a BMLT Root Server"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:127
+msgid "Provided BMLT Root Server is not supported"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:137
+msgid "Empty BMLT username parameter"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:144
+msgid "Empty BMLT password parameter"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:153
+msgid "BMLT Root Server Authentication test failed"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:162
+msgid "BMLT Root Server and Authentication test succeeded."
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:200
+msgid "BMLT Root Server and Authentication details updated."
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:211
+msgid "No address provided"
+msgstr ""
+
+#: src/REST/Handlers/BMLTServerHandler.php:220
+msgid "Invalid geolocation response"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:51
+#: src/REST/Handlers/CorrespondenceHandler.php:169
+msgid "Invalid change_id parameter"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:86
+msgid "Invalid thread_id parameter"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:100
+msgid "Correspondence thread not found"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:123
+msgid "This correspondence thread is no longer available"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:133
+msgid "This correspondence thread has expired"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:173
+msgid "Message cannot be empty"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:185
+msgid "thread_id is required for submitter correspondence"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:198
+msgid "Invalid thread_id or change_id"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:210
+msgid "New correspondence is not allowed for approved or rejected submissions"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:229
+msgid "Invalid thread_id for this submission"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:236
+msgid "Invalid change_id"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:241
+msgid "Invalid thread_id"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:246
+msgid "Message is empty or too long"
+msgstr ""
+
+#: src/REST/Handlers/CorrespondenceHandler.php:337
+msgid "Correspondence added successfully"
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:54
+#: src/REST/Handlers/GeoServiceHandler.php:85
+msgid "Empty geo service API key parameter"
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:66
+msgid "Geo service connection test succeeded."
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:69
+msgid "Geo service rejected the API key (401). Check the key is correct."
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:71
+msgid "Geo service account not approved yet (403)."
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:73
+msgid "Geo service rate limit exceeded (429). Please try again shortly."
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:75
+msgid "Geo service test failed with status"
+msgstr ""
+
+#: src/REST/Handlers/GeoServiceHandler.php:103
+msgid "Geo service configuration updated."
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:55
+msgid "Invalid JSON in request body"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:61
+msgid "Restore file is missing the options section"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:165
+msgid "Restore Successful"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:214
+msgid "Backup Successful"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:282
+msgid "No debug logs found in database. Make sure debug mode is enabled in settings."
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:294
+msgid "Debug log download successful"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:308
+msgid "Correspondence page cleared successfully"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:313
+msgid "Invalid page ID"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:318
+msgid "Selected page does not exist or is not published"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:323
+msgid "Correspondence page updated successfully"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:342
+msgid "Region bias must be a two-letter region code (e.g. us, au, gb) or blank."
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:353
+msgid "Geocoding updated: Google Maps key from BMLT"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:358
+msgid "Invalid Google Maps key."
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:362
+msgid "Geocoding updated: custom Google Maps key"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:366
+msgid "Geocoding updated: BMLT Geo Service"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:369
+msgid "Invalid geocoding source"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:385
+msgid "Geocoding test failed"
+msgstr ""
+
+#: src/REST/Handlers/OptionsHandler.php:392
+msgid "Geocoding test succeeded"
+msgstr ""
+
+#: src/REST/Handlers/ServiceBodiesHandler.php:69
+msgid "No service bodies found. The BMLT user account may not have access to any service bodies."
+msgstr ""
+
+#: src/REST/Handlers/ServiceBodiesHandler.php:178
+#: src/REST/Handlers/ServiceBodiesHandler.php:192
+msgid "Invalid service bodies API call"
+msgstr ""
+
+#: src/REST/Handlers/ServiceBodiesHandler.php:213
+msgid "Updated Service Bodies"
+msgstr ""
+
+#: src/REST/Handlers/ServiceBodiesHandler.php:234
+msgid "Deleted Service Bodies"
+msgstr ""
+
+#: src/REST/Handlers/ServiceBodiesHandler.php:236
+msgid "Nothing was changed"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:208
+msgid "Submission not found"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:211
+msgid "Deleted submission id "
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:252
+#: src/REST/Handlers/SubmissionsHandler.php:372
+#: src/REST/Handlers/SubmissionsHandler.php:488
+msgid "Approve/reject already performed for submission id"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:260
+msgid "Reject message must be less than 1024 characters"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:290
+msgid "Rejected submission id"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:408
+msgid "Updated submission id"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:472
+msgid "Approve message must be less than 1024 characters"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:603
+#: src/REST/Handlers/SubmissionsHandler.php:608
+msgid "Error creating meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:621
+#: src/REST/Handlers/SubmissionsHandler.php:1256
+#: src/REST/Handlers/SubmissionsHandler.php:1361
+msgid "Error retrieving meeting details"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:702
+#: src/REST/Handlers/SubmissionsHandler.php:727
+msgid "Error updating meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:717
+msgid "Error deleting meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:735
+msgid "This change type cannot be approved"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:835
+msgid "Approved submission id"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:867
+#: js/admin_submissions.js:633
+#: js/correspondence_form.js:121
+msgid "Close Meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:870
+#: js/admin_submissions.js:640
+msgid "Modify Meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:902
+#: src/REST/Handlers/SubmissionsHandler.php:1027
+msgid "Form field"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:902
+msgid "is invalid"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1027
+msgid "is required"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1048
+msgid "You must provide at least a phone number or a Virtual Meeting link for a Virtual Meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1144
+msgid "Form processing error"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1291
+#: src/REST/Handlers/SubmissionsHandler.php:1300
+msgid "Service body cannot be changed."
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1314
+msgid "Nothing was changed."
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1373
+msgid "Invalid meeting change"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1383
+msgid "Meeting change request exceeds maximum size"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1424
+msgid "Form submission successful, submission id"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1425
+msgid "Form submission successful, your submission id is"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1425
+msgid "You will also receive an email confirmation of your submission."
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1442
+msgid "Error retrieving service bodies"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1510
+#: js/admin_submissions.js:910
+msgid "Municipality"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1513
+msgid "Province/State"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1516
+msgid "SubProvince"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1522
+msgid "PostCode"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1525
+#: js/admin_submissions.js:925
+msgid "Relationship to Group"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1533
+#: js/admin_submissions.js:936
+msgid "Additional Info"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1536
+#: js/admin_submissions.js:939
+msgid "Other Reason"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1541
+msgid "Add email to meeting"
+msgstr ""
+
+#: src/REST/Handlers/SubmissionsHandler.php:1555
+#: js/admin_submissions.js:963
+msgid "Meeting Comments"
+msgstr ""
+
+#: js/admin_options.js:341
+msgid "BMLT Root Server Version"
+msgstr ""
+
+#: js/admin_service_bodies.js:189
+msgid "Error retrieving wordpress users"
+msgstr ""
+
+#: js/admin_submissions.js:91
+msgid "Face to face"
+msgstr ""
+
+#: js/admin_submissions.js:92
+msgid "Virtual Meeting"
+msgstr ""
+
+#: js/admin_submissions.js:93
+msgid "Hybrid Meeting"
+msgstr ""
+
+#: js/admin_submissions.js:144
+msgid "No correspondence yet for this submission."
+msgstr ""
+
+#: js/admin_submissions.js:301
+#: js/admin_submissions.js:306
+#: js/admin_submissions.js:311
+#: js/admin_submissions.js:831
+#: js/admin_submissions.js:836
+#: js/admin_submissions.js:841
+msgid "(deleted)"
+msgstr ""
+
+#: js/admin_submissions.js:363
+#: js/admin_submissions.js:367
+#: js/admin_submissions.js:376
+msgid "autocompleted"
+msgstr ""
+
+#: js/admin_submissions.js:395
+msgid "Error retrieving BMLT data - meeting possibly removed"
+msgstr ""
+
+#: js/admin_submissions.js:479
+msgid "Approve"
+msgstr ""
+
+#: js/admin_submissions.js:497
+msgid "Reject"
+msgstr ""
+
+#: js/admin_submissions.js:511
+#: js/admin_submissions.js:719
+#: js/correspondence_form.js:126
+msgid "Correspondence"
+msgstr ""
+
+#: js/admin_submissions.js:525
+msgid "QuickEdit"
+msgstr ""
+
+#: js/admin_submissions.js:547
+msgid "You are about to delete"
+msgstr ""
+
+#: js/admin_submissions.js:547
+msgid "submissions"
+msgstr ""
+
+#: js/admin_submissions.js:612
+msgid "Service body ID"
+msgstr ""
+
+#: js/admin_submissions.js:612
+msgid "no longer shown to users"
+msgstr ""
+
+#: js/admin_submissions.js:644
+msgid "Original"
+msgstr ""
+
+#: js/admin_submissions.js:649
+msgid "Submission Type"
+msgstr ""
+
+#: js/admin_submissions.js:654
+msgid "Time"
+msgstr ""
+
+#: js/admin_submissions.js:686
+msgid "None - Pending"
+msgstr ""
+
+#: js/admin_submissions.js:690
+#: js/admin_submissions.js:719
+msgid "Approved"
+msgstr ""
+
+#: js/admin_submissions.js:692
+#: js/admin_submissions.js:719
+msgid "Rejected"
+msgstr ""
+
+#: js/admin_submissions.js:694
+msgid "Updated"
+msgstr ""
+
+#: js/admin_submissions.js:696
+msgid "Correspondence Sent"
+msgstr ""
+
+#: js/admin_submissions.js:698
+msgid "Correspondence Received"
+msgstr ""
+
+#: js/admin_submissions.js:716
+msgid "Filter"
+msgstr ""
+
+#: js/admin_submissions.js:716
+msgid "All"
+msgstr ""
+
+#: js/admin_submissions.js:716
+msgid "Pending"
+msgstr ""
+
+#: js/admin_submissions.js:800
+msgid "Personal Details"
+msgstr ""
+
+#: js/admin_submissions.js:801
+msgid "Updated Meeting Details"
+msgstr ""
+
+#: js/admin_submissions.js:802
+msgid "Updated Virtual Meeting Details"
+msgstr ""
+
+#: js/admin_submissions.js:803
+msgid "FSO Request and Other Info"
+msgstr ""
+
+#: js/admin_submissions.js:810
+msgid "Message to submitter"
+msgstr ""
+
+#: js/admin_submissions.js:854
+msgid "Meeting Name (new)"
+msgstr ""
+
+#: js/admin_submissions.js:863
+#: js/admin_submissions.js:865
+msgid "Unknown"
+msgstr ""
+
+#: js/admin_submissions.js:876
+#: js/admin_submissions.js:878
+msgid "Published"
+msgstr ""
+
+#: js/admin_submissions.js:886
+#: js/admin_submissions.js:888
+msgid "Virtual.na.org Published"
+msgstr ""
+
+#: js/admin_submissions.js:942
+msgid "Latitude (calculated)"
+msgstr ""
+
+#: js/admin_submissions.js:945
+msgid "Longitude (calculated)"
+msgstr ""
+
+#: js/admin_submissions.js:948
+msgid "Contact number (confidential)"
+msgstr ""
+
+#: js/admin_submissions.js:951
+msgid "Add contact details to meeting"
+msgstr ""
+
+#: js/admin_submissions.js:1198
+msgid "Enter your message..."
+msgstr ""
+
+#: js/admin_submissions.js:1321
+msgid "Check Geolocate"
+msgstr ""
+
+#: js/admin_submissions.js:1328
+msgid "Save"
+msgstr ""
+
+#: js/admin_submissions.js:1396
+msgid "Delete Submission"
+msgstr ""
+
+#: js/admin_submissions.js:1397
+msgid "Delete Multiple Submissions"
+msgstr ""
+
+#: js/admin_submissions.js:1398
+#: js/admin_submissions.js:1399
+msgid "Approve Submission"
+msgstr ""
+
+#: js/admin_submissions.js:1400
+msgid "Reject Submission"
+msgstr ""
+
+#: js/admin_submissions.js:1401
+msgid "Submission QuickEdit"
+msgstr ""
+
+#: js/admin_submissions.js:1405
+msgid "Submission Correspondence"
+msgstr ""
+
+#: js/admin_submissions.js:1452
+msgid "Successfully deleted submissions"
+msgstr ""
+
+#: js/correspondence_form.js:33
+msgid "Try Again"
+msgstr ""
+
+#: js/correspondence_form.js:56
+msgid "Invalid correspondence link. Please check the URL."
+msgstr ""
+
+#: js/correspondence_form.js:80
+msgid "No correspondence found for this submission."
+msgstr ""
+
+#: js/correspondence_form.js:82
+msgid "Unable to load correspondence. Please try again later."
+msgstr ""
+
+#: js/correspondence_form.js:87
+msgid "Unable to load correspondence. "
+msgstr ""
+
+#: js/correspondence_form.js:93
+msgid "The request timed out. Please check your connection and try again."
+msgstr ""
+
+#: js/correspondence_form.js:95
+msgid "Correspondence not found. Please check the URL."
+msgstr ""
+
+#: js/correspondence_form.js:97
+msgid "Access denied. You may not have permission to view this correspondence."
+msgstr ""
+
+#: js/correspondence_form.js:99
+#: js/correspondence_form.js:230
+msgid "Server error. Please try again later."
+msgstr ""
+
+#: js/correspondence_form.js:101
+#: js/correspondence_form.js:232
+msgid "Please check your connection and try again."
+msgstr ""
+
+#: js/correspondence_form.js:117
+msgid "Meeting Update"
+msgstr ""
+
+#: js/correspondence_form.js:128
+msgid "Meeting:"
+msgstr ""
+
+#: js/correspondence_form.js:130
+msgid "Submission Date:"
+msgstr ""
+
+#: js/correspondence_form.js:132
+msgid "This submission has been closed. You can view the correspondence history but cannot send new messages."
+msgstr ""
+
+#: js/correspondence_form.js:144
+msgid "Submitter"
+msgstr ""
+
+#: js/correspondence_form.js:144
+msgid "Admin"
+msgstr ""
+
+#: js/correspondence_form.js:176
+msgid "Please enter a message before sending."
+msgstr ""
+
+#: js/correspondence_form.js:181
+msgid "Message is too long. Please keep it under 2000 characters."
+msgstr ""
+
+#: js/correspondence_form.js:190
+msgid "Sending..."
+msgstr ""
+
+#: js/correspondence_form.js:223
+msgid "Failed to send reply. "
+msgstr ""
+
+#: js/correspondence_form.js:226
+msgid "The request timed out. Please try again."
+msgstr ""
+
+#: js/correspondence_form.js:228
+msgid "Access denied. You may not have permission to reply."
+msgstr ""
+
+#: js/correspondence_form.js:245
+msgid "No internet connection. Please check your connection and try again."
+msgstr ""
+
+#: js/correspondence_form.js:260
+msgid "Connection lost. Please check your internet connection."
+msgstr ""
+
+#: js/meeting_update_form.js:162
+msgid "Begin typing your meeting name"
+msgstr ""
+
+#: js/meeting_update_form.js:253
+msgid "Select from available formats"
+msgstr ""
+
+#: js/meeting_update_form.js:373
+msgid "Click to select"
+msgstr ""
+
+#: js/meeting_update_form.js:476
+#: js/meeting_update_form.js:700
+msgid "We've retrieved the details below from our system. Please make any changes and then submit your update. <br>Any changes you make to the content are highlighted and will be submitted for approval."
+msgstr ""
+
+#: js/meeting_update_form.js:485
+#: js/meeting_update_form.js:716
+msgid "Verify you have selected the correct meeting, then add details to support the meeting close request in the Additional Information box.<br><br><b>Note: If you are submitting a temporary meeting closure, please instead use 'Change Existing Meeting' and set the meeting to unpublished so it is temporarily hidden from the public meeting list."
+msgstr ""
+
+#: js/meeting_update_form.js:600
+#: js/meeting_update_form.js:601
+#: js/meeting_update_form.js:602
+msgid "You must provide at least a phone number for a Virtual Meeting, or fill in both the Virtual Meeting link and Virtual Meeting additional information"
+msgstr ""
+
+#: js/meeting_update_form.js:683
+msgid "Please fill in the details of your new meeting, and then submit your update. <br><b>Note:</b> If your meeting convenes multiple times a week, please submit additional new meeting requests for each day you meet."
+msgstr ""
+
+#: js/script_includes.js:41
+#: js/script_includes.js:42
+msgid "SUCCESS"
+msgstr ""
+
+#: js/script_includes.js:52
+#: js/script_includes.js:58
+msgid "ERROR"
 msgstr ""
