@@ -1,12 +1,7 @@
 name: testcafe
 
 on:
-  push:
-    branches: [ci-browser-testing]
-#  pull_request:
-#    branches: [main]
-#  push:
-#    branches: [main]
+  workflow_dispatch:
 
 jobs:
   e2e:
